@@ -1,5 +1,3 @@
-"use client";
-
 import { motion } from "framer-motion";
 import hero from "../../assets/hero.webp";
 
@@ -129,13 +127,15 @@ const Hero = () => {
                 transition-all duration-300 cursor-pointer
               "
             >
-              <span className="absolute inset-0 bg-red-700 translate-x-[-101%] group-hover:translate-x-0 transition-transform duration-300" />
-              <span className="relative flex items-center gap-2">
-                Start Training
-                <span className="group-hover:translate-x-1 transition-transform duration-300">
-                  →
+              <a href="https://wa.me/201147720527?text=I'm%20coming%20from%20MR.Boxing%20website%20and%20i%20need%20to%20subscribe%20with%20you">
+                <span className="absolute inset-0 bg-red-700 translate-x-[-101%] group-hover:translate-x-0 transition-transform duration-300" />
+                <span className="relative flex items-center gap-2">
+                  Start Training
+                  <span className="group-hover:translate-x-1 transition-transform duration-300">
+                    →
+                  </span>
                 </span>
-              </span>
+              </a>
             </motion.button>
 
             <motion.button

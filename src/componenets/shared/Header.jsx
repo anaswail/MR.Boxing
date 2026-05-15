@@ -1,3 +1,5 @@
+"use client";
+
 import {
   motion,
   useMotionValueEvent,
@@ -6,13 +8,15 @@ import {
 } from "framer-motion";
 import { useState } from "react";
 import Button from "./Button";
-// @ts-ignore: imported image asset module may not have type declarations
+// @ts-ignore
 import gloves from "../../assets/gloves.webp";
 
 const NAV_LINKS = [
-  { label: "Home", href: "#home" },
+  { label: "Home", href: "#" },
   { label: "About", href: "#about" },
-  { label: "Contact", href: "#contact" },
+  { label: "Training", href: "#packages" },
+  { label: "Gallery", href: "#gallery" },
+  { label: "Contact", href: "#footer" },
 ];
 
 const Header = () => {
@@ -22,50 +26,41 @@ const Header = () => {
 
   useMotionValueEvent(scrollY, "change", (latest) => {
     const previous = scrollY.getPrevious() ?? 0;
-
     if (latest < 600) {
       setHidden(false);
       return;
     }
-
-    if (latest > previous && latest > 100) {
-      setHidden(true);
-    } else {
-      setHidden(false);
-    }
+    setHidden(latest > previous && latest > 100);
   });
 
   return (
     <>
-      {/* ── Desktop & Mobile Header Bar ── */}
+      {/* ── Header Bar ── */}
       <motion.header
         animate={{ y: hidden ? "-96%" : 0 }}
         transition={{ duration: 0.45, ease: "easeInOut" }}
         className="fixed top-0 left-0 z-50 w-full"
       >
-        {/* Glass bar */}
         <div className="relative flex items-center justify-between px-6 py-4 md:px-10 bg-[#0A0000]/80 backdrop-blur-2xl border-b border-white/5 shadow-[0_4px_40px_rgba(0,0,0,0.5)]">
           {/* Logo */}
           <a href="#" className="flex items-center gap-1 group select-none">
-            {/* Red boxing-glove accent */}
-            {/* <span className="w-2 h-6 rounded-sm bg-red-600 group-hover:scale-y-125 transition-transform origin-bottom" /> */}
             <img
               src={gloves}
               alt="gloves"
               className="w-6 group-hover:-translate-y-0.5 transition-all duration-300"
             />
-            <span className="text-xl font-black  uppercase bg-linear-to-r from-red-500 via-white to-white bg-clip-text hover:via-red-500 transition-colors duration-600 text-transparent">
+            <span className="text-xl font-black uppercase bg-linear-to-r from-red-500 via-white to-white bg-clip-text hover:via-red-500 transition-colors duration-600 text-transparent">
               MR.Boxing
             </span>
           </a>
 
           {/* Desktop nav */}
-          <nav className="hidden md:flex items-center gap-12 text-sm font-medium text-white/70">
+          <nav className="hidden md:flex items-center gap-10 text-sm font-medium text-white/70">
             {NAV_LINKS.map(({ label, href }) => (
               <a
                 key={label}
                 href={href}
-                className="relative group py-1 hover:text-white transition-colors duration-200"
+                className="relative group py-1 hover:text-white transition-colors duration-200 font-['Barlow_Condensed'] tracking-[0.15em] uppercase text-xs"
               >
                 {label}
                 <span className="absolute bottom-0 left-0 h-0.5 w-0 bg-red-500 group-hover:w-full transition-all duration-300" />
@@ -74,9 +69,15 @@ const Header = () => {
           </nav>
 
           {/* Desktop CTA */}
-          <div className="hidden md:block">
+          <div className="hidden md:flex items-center gap-3">
+            <a
+              href="#training"
+              className="font-['Barlow_Condensed'] text-xs font-bold tracking-[0.2em] uppercase px-6 py-2.5 bg-red-600 text-white hover:bg-red-700 hover:shadow-[0_4px_20px_rgba(220,38,38,0.4)] transition-all duration-300 active:scale-95"
+            >
+              Join Now →
+            </a>
             <Button className="bg-neutral-950" link="">
-              Arabic
+              عربي
             </Button>
           </div>
 
@@ -132,7 +133,7 @@ const Header = () => {
             transition={{ duration: 0.5, ease: [0.76, 0, 0.24, 1] }}
             className="fixed inset-0 z-40 flex flex-col bg-[#0A0000] md:hidden overflow-hidden"
           >
-            {/* Decorative red slash */}
+            {/* Decorative red glow */}
             <div className="absolute -right-16 top-1/4 w-64 h-150 bg-red-700/10 rotate-12 blur-3xl pointer-events-none" />
 
             {/* Nav items */}
@@ -165,14 +166,17 @@ const Header = () => {
                     <span className="text-red-500 font-mono text-xs tabular-nums opacity-50">
                       0{i + 1}
                     </span>
-                    <span className="text-4xl font-black uppercase tracking-tight text-white group-hover:text-red-400 transition-colors duration-200">
+                    <span className="font-['Bebas_Neue'] text-5xl tracking-wide text-white group-hover:text-red-500 transition-colors duration-200">
                       {label}
+                    </span>
+                    <span className="ml-auto text-white/20 group-hover:text-red-600 transition-colors duration-200 text-xl">
+                      →
                     </span>
                   </a>
                 </motion.div>
               ))}
 
-              {/* Language toggle */}
+              {/* CTA row */}
               <motion.div
                 initial={{ opacity: 0, y: -20 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -186,8 +190,15 @@ const Header = () => {
                   delay: 0.35 + NAV_LINKS.length * 0.09,
                   ease: [0.25, 1, 0.5, 1],
                 }}
-                className="mt-8"
+                className="mt-8 flex flex-col gap-3"
               >
+                <a
+                  href="#training"
+                  onClick={() => setMenuOpen(false)}
+                  className="w-full h-12 flex items-center justify-center font-['Barlow_Condensed'] text-sm font-bold tracking-[0.2em] uppercase bg-red-600 text-white hover:bg-red-700 transition-all"
+                >
+                  Join Now →
+                </a>
                 <Button className="bg-black w-full h-12" link="">
                   العربية
                 </Button>
@@ -200,9 +211,9 @@ const Header = () => {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0, transition: { duration: 0.15 } }}
               transition={{ delay: 0.7, duration: 0.4 }}
-              className="px-10 pb-10 text-xs text-white/20 uppercase tracking-widest font-medium"
+              className="px-10 pb-10 text-xs text-white/20 uppercase tracking-widest font-['Barlow_Condensed']"
             >
-              Train. Fight. Conquer.
+              Train · Fight · Conquer.
             </motion.p>
           </motion.div>
         )}

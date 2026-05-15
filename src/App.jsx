@@ -1,5 +1,8 @@
 import About from "./componenets/sections/About";
+import Gallery from "./componenets/sections/Gallery";
 import Hero from "./componenets/sections/Hero";
+import Packages from "./componenets/sections/Packages";
+import Footer from "./componenets/shared/Footer";
 import Header from "./componenets/shared/Header";
 
 function App() {
@@ -8,6 +11,9 @@ function App() {
       <Header />
       <Hero />
       <About />
+      <Packages />
+      <Gallery />
+      <Footer />
     </div>
   );
 }

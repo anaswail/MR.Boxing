@@ -2,6 +2,7 @@
 @import "tailwindcss";
 * {
   font-family: "Oswald", sans-serif;
+  scroll-behavior: smooth;
 }
 :root {
   --text: #6b6375;

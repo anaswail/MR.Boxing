@@ -53,7 +53,10 @@ export default function About() {
   }, []);
 
   return (
-    <section className="relative overflow-hidden bg-[#0a0a0a] py-32 px-6 w-full">
+    <section
+      className="relative overflow-hidden bg-[#0a0a0a] py-32 px-6 w-full"
+      id="about"
+    >
       {/* Watermark */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 select-none pointer-events-none">
         <span className="text-[18vw] font-black text-white/5 tracking-wider font-['Bebas_Neue']">
@@ -66,7 +69,7 @@ export default function About() {
         <div className="flex items-center gap-4 mb-12">
           <div className="w-10 h-0.5 bg-red-600" />
           <span className="uppercase tracking-[0.35em] text-sm font-bold text-red-600 font-['Barlow_Condensed']">
-            Our Story · Est. 2010
+            Our Story · Est. 2015
           </span>
         </div>
 
@@ -181,7 +184,7 @@ export default function About() {
               num: statCounters.years,
               suffix: "",
               label: "Years in the Ring",
-              sub: "Est. 2010, Cairo",
+              sub: "Est. 2015, Cairo",
             },
             {
               num: statCounters.retention,
@@ -250,17 +253,25 @@ export default function About() {
             </div>
 
             <p className="text-gray-400 leading-relaxed text-lg">
-              With <strong>20 years in competitive boxing</strong> and a decade
-              of coaching, Ehab built MR.Boxing from a single bag in a rented
-              warehouse to Cairo’s premier boxing academy.
+              With <strong>15 years of elite boxing experience</strong> and
+              multiple Arab, African, and international titles, Ehab built
+              MR.Boxing into one of Cairo’s leading boxing academies, helping
+              shape the next generation of champions through discipline,
+              passion, and world-class training.
             </p>
 
             <div className="space-y-4">
               {[
-                "2× National Amateur Champion",
-                "Certified AIBA Level 3 Coach",
-                "Trained 4 national team members",
-                "African Championships — Technical Staff 2019",
+                "3× International Military Championship Gold Medalist (2021, 2022, 2024)",
+                "African Championship Gold Medalist (2019, 2021 Military)",
+                "Arab Professional Champion (2022)",
+                "Continental Title Holder (2023)",
+                "2× Arab Championship Gold Medalist (2017, 2018)",
+                "Arab Union Championship Gold Medalist (2023)",
+                "Mediterranean Games Silver Medalist (2019)",
+                "Golden Belt Championship Silver Medalist (2017)",
+                "Arab Championship Silver Medalist (2015)",
+                "8× Consecutive National Champion",
               ].map((item, i) => (
                 <div key={i} className="flex items-center gap-4 text-gray-400">
                   <div className="w-1.5 h-1.5 bg-red-600 flex-shrink-0" />
@@ -272,12 +283,16 @@ export default function About() {
             </div>
 
             <div className="flex gap-4 pt-4">
-              <button className="px-8 py-4 bg-red-600 hover:bg-red-700 transition-all active:scale-95 uppercase tracking-widest text-sm font-bold">
-                Train With Us →
-              </button>
-              <button className="px-8 py-4 border border-gray-700 hover:border-red-600 text-gray-400 hover:text-white transition-all uppercase tracking-widest text-sm font-bold">
-                Our Programs
-              </button>
+              <a href="https://wa.me/201147720527?text=I'm%20coming%20from%20MR.Boxing%20website%20and%20i%20need%20to%20subscribe%20with%20you">
+                <button className="px-8 py-4 bg-red-600 hover:bg-red-700 transition-all active:scale-95 uppercase tracking-widest text-sm font-bold">
+                  Train With Us →
+                </button>
+              </a>
+              <a href="#packages">
+                <button className="px-8 py-4 border border-gray-700 hover:border-red-600 text-gray-400 hover:text-white transition-all uppercase tracking-widest text-sm font-bold">
+                  Our Programs
+                </button>
+              </a>
             </div>
           </motion.div>
         </div>
