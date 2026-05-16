@@ -71,14 +71,11 @@ const Header = () => {
           {/* Desktop CTA */}
           <div className="hidden md:flex items-center gap-3">
             <a
-              href="#training"
+              href="#packages"
               className="font-['Barlow_Condensed'] text-xs font-bold tracking-[0.2em] uppercase px-6 py-2.5 bg-red-600 text-white hover:bg-red-700 hover:shadow-[0_4px_20px_rgba(220,38,38,0.4)] transition-all duration-300 active:scale-95"
             >
               Join Now →
             </a>
-            <Button className="bg-neutral-950" link="">
-              عربي
-            </Button>
           </div>
 
           {/* Mobile hamburger */}
@@ -193,15 +190,12 @@ const Header = () => {
                 className="mt-8 flex flex-col gap-3"
               >
                 <a
-                  href="#training"
+                  href="#packages"
                   onClick={() => setMenuOpen(false)}
                   className="w-full h-12 flex items-center justify-center font-['Barlow_Condensed'] text-sm font-bold tracking-[0.2em] uppercase bg-red-600 text-white hover:bg-red-700 transition-all"
                 >
                   Join Now →
                 </a>
-                <Button className="bg-black w-full h-12" link="">
-                  العربية
-                </Button>
               </motion.div>
             </nav>
 

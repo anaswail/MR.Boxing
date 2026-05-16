@@ -150,13 +150,15 @@ const Hero = () => {
                 transition-all duration-300 cursor-pointer
               "
             >
-              <span className="absolute inset-0 bg-white/5 translate-x-[-101%] group-hover:translate-x-0 transition-transform duration-300" />
-              <span className="relative flex items-center gap-2">
-                Watch Video
-                <span className="text-xs group-hover:translate-x-1 transition-transform duration-300">
-                  ▶
+              <a href="https://youtube.com/shorts/exB4v9KPV8Q?si=4BWlKvg4R-7DxFaP">
+                <span className="absolute inset-0 bg-white/5 translate-x-[-101%] group-hover:translate-x-0 transition-transform duration-300" />
+                <span className="relative flex items-center gap-2">
+                  Watch Video
+                  <span className="text-xs group-hover:translate-x-1 transition-transform duration-300">
+                    ▶
+                  </span>
                 </span>
-              </span>
+              </a>
             </motion.button>
           </motion.div>
         </motion.div>

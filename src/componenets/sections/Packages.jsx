@@ -55,55 +55,42 @@ const BOXING_PLANS = [
 
 const FITNESS_PLANS = [
   {
-    id: "base",
-    name: "Foundation",
-    tagline: "Build the base",
-    price: 449,
-    frequency: "/ month",
-    highlight: false,
-    features: [
-      "3 fitness classes/week",
-      "Boxing-inspired cardio",
-      "Core & conditioning circuits",
-      "Gym floor access",
-      "App progress tracking",
-    ],
-    cta: "Start Foundation",
-  },
-  {
-    id: "forge",
-    name: "Forge",
-    tagline: "Sculpt fight-ready fitness",
-    price: 749,
+    id: "standard",
+    name: "Standard Training",
+    tagline: "Train consistently and improve your fitness",
+    price: 700,
     frequency: "/ month",
     highlight: true,
-    badge: "Best Value",
+    badge: "Most Popular",
+
     features: [
-      "Unlimited fitness classes",
-      "1 S&C session/week",
-      "Body composition check-ins",
-      "Personalized workout plan",
-      "Nutritional blueprint",
-      "Community challenges",
+      "3 group training sessions/week",
+      "Boxing fitness & cardio drills",
+      "Strength and conditioning workouts",
+      "Basic technique training",
+      "Access to academy equipment",
+      "Coach follow-up during sessions",
     ],
-    cta: "Start Forging",
+    cta: "Join Standard",
   },
+
   {
-    id: "apex",
-    name: "Apex",
-    tagline: "Peak human performance",
-    price: 1299,
+    id: "private",
+    name: "Private Training",
+    tagline: "Personal coaching focused on your goals",
+    price: 1500,
     frequency: "/ month",
     highlight: false,
     features: [
-      "Unlimited all fitness access",
-      "Weekly 1-on-1 S&C coaching",
-      "Monthly DEXA body scan analysis",
-      "Custom macro & meal templates",
-      "Injury prevention & mobility",
-      "Athlete performance dashboard",
+      "Private one-on-one sessions",
+      "Customized training program",
+      "Advanced boxing techniques",
+      "Personal fitness assessment",
+      "Direct coach supervision",
+      "Flexible training schedule",
+      "Nutrition & recovery guidance",
     ],
-    cta: "Reach Apex",
+    cta: "Start Private Training",
   },
 ];
 
@@ -192,15 +179,19 @@ function PlanCard({ plan, index, currency = "EGP" }) {
         </ul>
 
         {/* CTA */}
-        <button
-          className={`w-full py-3.5 font-['Barlow_Condensed'] text-sm font-bold tracking-[0.2em] uppercase transition-all duration-300 active:scale-95 ${
-            plan.highlight
-              ? "bg-red-600 text-white hover:bg-red-700 hover:shadow-[0_8px_24px_rgba(220,38,38,0.35)]"
-              : "border border-gray-700 text-gray-300 hover:border-red-600 hover:text-white"
-          }`}
+        <a
+          href={`https://wa.me/201147720527?text=I'm%20coming%20from%20MR.Boxing%20website%20and%20I%20need%20to%20know%20more%20about%20${plan.id}%20plan`}
         >
-          {plan.cta} →
-        </button>
+          <button
+            className={`w-full py-3.5 font-['Barlow_Condensed'] text-sm font-bold tracking-[0.2em] uppercase transition-all duration-300 active:scale-95 ${
+              plan.highlight
+                ? "bg-red-600 text-white hover:bg-red-700 hover:shadow-[0_8px_24px_rgba(220,38,38,0.35)]"
+                : "border border-gray-700 text-gray-300 hover:border-red-600 hover:text-white"
+            }`}
+          >
+            {plan.cta} →
+          </button>
+        </a>
       </div>
     </motion.div>
   );

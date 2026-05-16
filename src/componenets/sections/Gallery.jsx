@@ -151,7 +151,7 @@ function GalleryCard({ src }) {
             : "grayscale(30%) contrast(100%) brightness(0.75)",
           scale: hovered ? 1.08 : 1,
         }}
-        transition={{ duration: 0.45 }}
+        transition={{ duration: 0.8 }}
       />
 
       {/* Red corner accent on hover */}
@@ -255,12 +255,12 @@ export default function Gallery() {
           <p className="text-gray-600 text-xs font-['Barlow'] tracking-wide uppercase">
             Follow us on Instagram for daily content →{" "}
             <a
-              href="https://instagram.com"
+              href="https://www.instagram.com/cap_bibo_star_box_/"
               target="_blank"
               rel="noopener noreferrer"
               className="text-red-600 hover:text-red-500 transition-colors font-bold"
             >
-              @mrboxing.eg
+              @cap_bibo_star_box_
             </a>
           </p>
 
